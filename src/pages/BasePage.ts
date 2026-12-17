@@ -1,5 +1,5 @@
 /*
-BasePage class is required to initialize every page object/class (login/register/any other page)
+BasePage class is required to initialize every 'page:Page' - object/class (e.g. for login/register/any other page)
 public variables - can be accessed throughout the folder structure.
 private variables - can be accessed within that class only.
 protected variables - can be accessed in same or child class.
@@ -13,5 +13,15 @@ export class BasePage {
 
     constructor(page: Page) {
         this.page = page;
+    }
+
+    //Reusable methods
+
+    async getPageTitle(): Promise<string> {
+        return await this.page.title();
+    }
+
+    async getPageUrl(): Promise<string> {
+        return this.page.url();
     }
 }
