@@ -1,0 +1,65 @@
+1. Create a project folder.
+2. Install playwright as per below steps
+    Playwright Typescript installation document
+    Step1: create a new folder and open in Vscode
+    Step2: create package.json file
+        npm init -y
+    Step3: Install Playwright
+        npm init playwright@latest
+    Step4: Check playwright version
+        npx playwright --version
+    Step5: Install typescript compiler and ts-node for execution
+        npm install --save-dev @playwright/test typescript ts-node
+    Step6: using npx also install playwright
+        npx playwright install
+    Step7. Add tsconfig.json file in root of Project
+        {
+            "compilerOptions": 
+            {
+                "target": "ESNext",
+                "module": "NodeNext",
+                "moduleResolution": "NodeNext",
+                "strict": true,
+                "esModuleInterop": true,
+                "allowSyntheticDefaultImports": true,
+                "resolveJsonModule": true,
+                "skipLibCheck": true,
+                "forceConsistentCasingInFileNames": true,
+                "types": ["node", "@playwright/test"]
+            },
+
+        "include": ["tests/**/*.ts", "playwright.config.ts", "tests-examples/demo-todo-app.spec.ts", "tests/example.spec.ts"]
+
+        }
+
+3. In package.json file -> "type": "module" > save the file.
+4. Create src folder in root of Project.
+5. Create subfolders viz. fixtures, pages, testData, utility
+6. In 'playwright.config.ts' - 
+6.1 Uder 'use' section - add baseURL: 'https://www.saucedemo.com'
+6.1.1 add baseURL: 'https://www.saucedemo.com'
+6.1.2 add -    
+    trace: 'on',
+    screenshot:'on',
+    video:'on',
+    headless:false
+
+
+Users:
+standard_user | locked_out_user | problem_user | performance_glitch_user | error_user | visual_user
+
+Password: secret_sauce
+
+------------------------------------------------------------------------------------------------------
+
+POM - Page Object Model
+
+1. Under 'pages' folder - 
+1.1 create 'LoginPage.ts' file
+1.2 create a class webPage -> 
+    export class webPage
+    {
+        //Declare webElements as private readonly
+        //Constructor to assign locators
+        //Methods (Actions on the locators) as public
+    }
