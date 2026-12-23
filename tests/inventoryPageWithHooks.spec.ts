@@ -5,7 +5,6 @@ import { InventoryPage } from "../src/pages/InventoryPage.js"
 let loginPage: LoginPage;
 let inventoryPage: InventoryPage;
 
-
 test.beforeEach(async ({ page }) => {
 
     loginPage = new LoginPage(page);
@@ -14,7 +13,6 @@ test.beforeEach(async ({ page }) => {
     inventoryPage = new InventoryPage(page);
 
 })
-
 
 test("Test for the count of total products in the inventory", async ({ page }) => {
 
@@ -36,7 +34,7 @@ test("Test for the all products detail in the inventory", async ({ page }) => {
 test("Test for Add to cart functionality for a product", async ({ page }) => {
 
     await inventoryPage.addProductToCart("Sauce Labs Bolt T-Shirt");
-    let pageUrl = await inventoryPage.getPageUrl();
+    let pageUrl = await loginPage.getPageUrl();//Calling to current page URL
     await expect(page).toHaveURL(/inventory\-item/);
     console.log("Inventory page url matched.");
 

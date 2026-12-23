@@ -4,20 +4,24 @@ Encapsulation = private data + public method.
 */
 
 
-import { Page } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage.js";
 
-export class LoginPage extends BasePage {
+export class LoginPage //extends BasePage {
+{
     //Declare WebElements
-    private readonly username;
-    private readonly password;
-    private readonly loginButton;
+
+    private readonly page: Page;
+    private readonly username: Locator;
+    private readonly password: Locator;
+    private readonly loginButton: Locator;
 
     //---------------------------------------------------------------
 
     //Constructor to assign locators
     constructor(page: Page) {
-        super(page);
+        //super(page);
+        this.page = page;
         this.username = page.getByPlaceholder("Username");
         this.password = page.getByPlaceholder("Password");
         this.loginButton = page.locator("#login-button");
@@ -31,11 +35,11 @@ export class LoginPage extends BasePage {
         await this.page.goto("/"); //This will work only for default baseURL set in pw.config.ts
     }
 
-    async getLoginPageUrl(): Promise<string> {
+    async getPageUrl(): Promise<string> {
         return this.page.url();
     }
 
-    async getLoginPageTitle(): Promise<string> {
+    async getPageTitle(): Promise<string> {
         return await this.page.title();
     }
 

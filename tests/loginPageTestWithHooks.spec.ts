@@ -22,7 +22,7 @@ test("TC to vallidate application page URL", async ({ page }) => {
     // await loginPage.goToLoginPage(); //navigate to application
 
     //Act
-    let appUrl: string = await loginPage.getLoginPageUrl(); //Get the page URL
+    let appUrl: string = await loginPage.getPageUrl(); //Get the page URL
 
     //Assert
     expect(appUrl).toBe("https://www.saucedemo.com/"); //assertion
@@ -37,7 +37,7 @@ test("TC to vallidate application page title", async ({ page }) => {
     // await loginPage.goToLoginPage(); //navigate to application
 
     //Act
-    let appTitle: string = await loginPage.getLoginPageTitle(); //Get the page URL
+    let appTitle: string = await loginPage.getPageTitle(); //Get the page URL
 
     //Assert
     expect(appTitle).toBe("Swag Labs"); //assertion

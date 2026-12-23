@@ -1,23 +1,25 @@
+// The below mentioned setup should be done in case if we want to design without BasePage class.
+
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage.js";
 
-export class InventoryPage extends BasePage {
-
+export class InventoryPage //extends BasePage {
+{
     //Locators - Declare webElements as 'private readonly'
-    private readonly productList;
-    private readonly footerLinksList;
-    private readonly addToCartButton;
-    private readonly cartOption;
+    private readonly page: Page;
+    private readonly productList: Locator;
+    private readonly footerLinksList: Locator;
+    private readonly addToCartButton: Locator;
+    private readonly cartOption: Locator;
 
     //Constructor - Define locators
     constructor(page: Page) {
-        super(page);
+        //Super(page);
+        this.page = page;
         this.productList = page.locator("div[class ^= 'inventory_item_name']");
         this.footerLinksList = page.locator("footer a");
         this.addToCartButton = page.getByRole("button", { name: 'Add to cart' });
         this.cartOption = page.locator("a.shopping_cart_link");
-
-
     }
 
 
@@ -51,12 +53,6 @@ export class InventoryPage extends BasePage {
         //Click on Add to cart button
         await this.addToCartButton.waitFor({ state: "visible" });
         await this.addToCartButton.click();
-
-
-
-
+        console.log("Product added to cart: " + productName);
     }
-
-
-
 }

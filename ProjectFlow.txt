@@ -53,13 +53,22 @@ Password: secret_sauce
 ------------------------------------------------------------------------------------------------------
 
 POM - Page Object Model
+2 Layers
+1 - Page Layer - Locators & its methods
+2 - Test Layer - Test cases & assertions
 
 1. Under 'pages' folder - 
 1.1 create 'LoginPage.ts' file
 1.2 create a class webPage -> 
     export class webPage
     {
-        //Declare webElements as private readonly
+        //Locators - Declare webElements as 'private readonly'
         //Constructor to assign locators
-        //Methods (Actions on the locators) as public
+        //Methods (Actions on the locators) as 'public'
     }
+
+
+Hooks - BeforeAll, BeforeEach, AfterEach, AfterAll
+
+1.3 create a Base class - general functionalities
+
