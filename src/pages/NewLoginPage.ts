@@ -23,6 +23,8 @@ export class NewLoginPage {
     //methods
     async gotoLoginPage(): Promise<void> {
         await this.page.goto("/");
+        // We have mentioned page url in pw.config.ts file so here we are mentioning relative path.
+
     }
 
     async doLogin(username: string, password: string) {

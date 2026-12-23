@@ -18,6 +18,8 @@ export class LoginPage //extends BasePage {
 
     //---------------------------------------------------------------
 
+    //Constructor is written to initialize a page object for the respective class.
+
     //Constructor to assign locators
     constructor(page: Page) {
         //super(page);
