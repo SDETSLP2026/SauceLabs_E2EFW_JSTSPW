@@ -9,7 +9,12 @@
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
     "ts-node": "^10.9.2",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.2",
+    "xlsx": "^0.18.5"
   }
 }

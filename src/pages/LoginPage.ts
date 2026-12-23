@@ -15,6 +15,7 @@ export class LoginPage //extends BasePage {
     private readonly username: Locator;
     private readonly password: Locator;
     private readonly loginButton: Locator;
+    private readonly errorMessage: Locator;
 
     //---------------------------------------------------------------
 
@@ -27,6 +28,7 @@ export class LoginPage //extends BasePage {
         this.username = page.getByPlaceholder("Username");
         this.password = page.getByPlaceholder("Password");
         this.loginButton = page.locator("#login-button");
+        this.errorMessage = page.locator("h3[data-test = 'error']");
     }
 
     //---------------------------------------------------------------
@@ -66,5 +68,10 @@ export class LoginPage //extends BasePage {
         await this.password.fill(pw);
         await this.loginButton.click();
 
+    }
+
+    async getErrorMessage(): Promise<string> {
+
+        return await this.errorMessage.innerText();
     }
 }

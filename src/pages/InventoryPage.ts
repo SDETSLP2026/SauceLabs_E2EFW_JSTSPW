@@ -11,6 +11,7 @@ export class InventoryPage //extends BasePage {
     private readonly footerLinksList: Locator;
     private readonly addToCartButton: Locator;
     private readonly cartOption: Locator;
+    private readonly selectDropdown: Locator;
 
     //Constructor - Define locators
     constructor(page: Page) {
@@ -20,6 +21,7 @@ export class InventoryPage //extends BasePage {
         this.footerLinksList = page.locator("footer a");
         this.addToCartButton = page.getByRole("button", { name: 'Add to cart' });
         this.cartOption = page.locator("a.shopping_cart_link");
+        this.selectDropdown = page.locator("select.product_sort_container");
     }
 
 
@@ -54,5 +56,9 @@ export class InventoryPage //extends BasePage {
         await this.addToCartButton.waitFor({ state: "visible" });
         await this.addToCartButton.click();
         console.log("Product added to cart: " + productName);
+    }
+
+    async sortProducts(label: string) {
+        await this.selectDropdown.selectOption({ label: label });
     }
 }
