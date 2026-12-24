@@ -212,7 +212,8 @@ npm run allure:report
 
 Multiple Enviornment setup
 -------------------
- environment variable/ configuration
+
+Environment variable/ configuration
 ===================================================
 1.for enviornment we have dotenv package avialable by default
 create config folder in project
@@ -273,6 +274,8 @@ npm install --save-dev cross-env
 }
 3. run in powsershell
 npm run env:qa
+
+================================================================================================================
 
 API Testing
 ======================

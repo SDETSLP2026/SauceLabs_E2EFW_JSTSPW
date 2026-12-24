@@ -1,7 +1,10 @@
 //To create your own fixture, use test.extend() to create a new test object that will include it.
 import { test as base } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage.js"
-import { InventoryPage } from "../pages/InventoryPage.js"
+import { LoginPage } from "../pages/LoginPage.js";
+import { InventoryPage } from "../pages/InventoryPage.js";
+import { CartPage } from "../pages/CartPage.js";
+import { CheckoutPage } from "../pages/CheckoutPage.js";
+import { OverviewPage } from "../pages/OverviewPage.js";
 
 
 //Define type of fixture
@@ -9,8 +12,9 @@ type pageFixtures = {
     //fixtureName:PageClassName
     loginPage: LoginPage,
     inventoryPage: InventoryPage;
-
-
+    cartPage: CartPage;
+    checkoutPage: CheckoutPage;
+    overviewPage: OverviewPage;
 }
 
 
@@ -36,7 +40,38 @@ export const test = base.extend<pageFixtures>({
         //Use the fixture value ina test
         await use(inventoryPage);
 
+    },
+
+    cartPage: async ({ page }, use) => {
+        //Create an object of CartPage class
+        let cartPage = new CartPage(page);
+
+        //Use the fixture value ina test
+        await use(cartPage);
+
+    },
+
+    checkoutPage: async ({ page }, use) => {
+
+        //Create an object of CheckoutPage class
+        let checkoutPage = new CheckoutPage(page);
+
+        //Use the fixture value ina test
+        await use(checkoutPage);
+
+    },
+
+    overviewPage: async ({ page }, use) => {
+
+        //Create an object of OverviewPage class
+        let overviewPage = new OverviewPage(page);
+
+        //Use the fixture value ina test
+        await use(overviewPage);
+
     }
+
+
 })
 
 export { expect } from "@playwright/test";
