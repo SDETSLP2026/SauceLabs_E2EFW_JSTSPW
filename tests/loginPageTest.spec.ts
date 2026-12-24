@@ -31,7 +31,8 @@ test("Test for LoginPage title validation", async ({ loginPage, page }) => {
 
 test("Test for Login functionality with valid credentials", async ({ loginPage, page }) => {
 
-    await loginPage.doLogin(loginTestData.validUser.username, loginTestData.validUser.password);
+    // await loginPage.doLogin(loginTestData.validUser.username, loginTestData.validUser.password);
+    await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!); //reading from environments
 
     //Assert
     await expect(page).toHaveURL(/inventory/);
@@ -61,11 +62,10 @@ let dataSet = xlsxDDT("loginDataDDT");
 
 for (let data of dataSet) {
 
-    test(`Test for inavlid login credentials with ${data.username}`, async ({ loginPage }) => {
+    test(`Test for invalid login credentials with ${data.username}`, async ({ loginPage }) => {
 
         await loginPage.doLogin(data.username, data.password);
         expect(await loginPage.getErrorMessage()).toBeTruthy();
         console.log("Error message: " + await loginPage.getErrorMessage());
     })
 }
-

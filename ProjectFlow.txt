@@ -130,7 +130,11 @@ npm install xlsx
 
 
 ===================================================
-//for allure report 
+//for allure report - 
+STEP#1: Global installation
+---------------------------
+https://allurereport.org/docs/v3/install/
+
 https://www.npmjs.com/package/allure-playwright
 
 1. command line setup for CICD
@@ -148,33 +152,32 @@ you will get path
 4.reach upto the path and do enviornment variable setup
 edit system enviornment variable and userpath and system path
 
+===============================================================================
+STEP#2: Project level installation
 2.Install Allure in Project level for playwright integration
 https://allurereport.org/docs/playwright/
 
-  1.npm install --save-dev allure
-  2.npm install --save-dev @playwright/test allure-playwright
+1. Run the command -> npm install --save-dev allure
+2. Run the command -> npm install --save-dev @playwright/test allure-playwright
+3. Update playwright config file
+    reporter: [['html'],["allure-playwright"]],
 
-3.update playwright config file
- reporter: [['html'],["allure-playwright"]],
+    one time: To install Allure commandline inside project folder
+    npm install --save-dev allure-playwright allure-commandline
 
-one time:To install Allure commandline 
-npm install --save-dev allure-playwright allure-commandline
+4. Run the project -> npx playwright test
 
-4. run the project
-npx playwright test
+5. How to generate allure report -> npx allure generate allure-results --clean -o allure-report
+(https://www.npmjs.com/package/allure-playwright)
 
-Step4:to generate allure report
-generate report
-https://www.npmjs.com/package/allure-playwright
+6. How to open report -> npx allure open allure-report
 
-npx allure generate allure-results --clean -o allure-report
+===============================================================================
 
-step5: to open report
-npx allure open allure-report
-
-Report3: ReportingLabs
-=================================
+STEP#3: ReportingLabs
+----------------------
 https://www.npmjs.com/package/reporting-labs
+
 A beautiful test report in one HTML file. It tells you what broke, who owns it, and whether it is new.
 
 1.npm i -D reporting-labs@latest
@@ -203,8 +206,11 @@ How to run current script
 npm run test
 npm run allure:report
 
-=====================
-multiple Enviornment setup
+============================================================================================
+
+
+
+Multiple Enviornment setup
 -------------------
  environment variable/ configuration
 ===================================================

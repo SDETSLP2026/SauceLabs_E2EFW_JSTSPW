@@ -6,3 +6,53 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+#ENV files (credentials)
+config/.env.*
+!config/.env.example
+
+#Reports
+reports/
+allure-report/
+allure-results/
+playwright-report/
+test-results/
+blob-report/
+blob-shard-*/
+all-blob-reports/
+reporting-labs/
+reporting-labs.history.json
+
+#Playwright reports
+reports/
+
+#Allure
+allure-report/
+allure-results/
+
+#Build
+dist/
+
+#auth
+src/data/auth.json
+
+#OS files
+.DS_Store
+Thumbs.db
+
+#IDE
+.vscode/
+.idea/
+
+#Logs
+*.log
+npm-debug.log*
+
+#Misc
+*.tgz
+
+#Generated GitHub pages dashboard
+pages-deploy/
+
+#ZIP reports
+allure-report.zip

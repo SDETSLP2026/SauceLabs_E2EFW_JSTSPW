@@ -5,7 +5,8 @@ import { xlsxDDT } from "../src/utility/readXLSX_DDT.js";
 
 test.beforeEach(async ({ loginPage }) => {
 
-    loginPage.doLogin(loginTestData.validUser.username, loginTestData.validUser.password);
+    // await loginPage.doLogin(loginTestData.validUser.username, loginTestData.validUser.password);
+    await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!); //reading from environments
 
 })
 

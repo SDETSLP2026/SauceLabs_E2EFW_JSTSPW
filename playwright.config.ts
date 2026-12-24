@@ -1,12 +1,23 @@
 import { defineConfig, devices } from '@playwright/test';
+import reportingLabs from './reporting-labs.config.js';
 
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+
+const ENV = process.env.ENV || "qa";
+
+const result = dotenv.config({
+  path: `config/.env.${ENV}`
+});
+
+// The below 4-line setup is done to ensure correctness of the environment
+// console.log("Dotenv Result: " + result);
+// console.log("Application APP_BASE_URL: " + process.env.APP_BASE_URL);
+// console.log("Application APP_USERNAME: " + process.env.APP_USERNAME);
+// console.log("Application APP_PASSWORD: " + process.env.APP_PASSWORD);
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -22,12 +33,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [['html'], ["allure-playwright"], ['list'], ['reporting-labs', reportingLabs]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://www.saucedemo.com',
-
+    // baseURL: 'https://www.saucedemo.com',
+    baseURL: process.env.APP_BASE_URL!,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on',
     screenshot: 'on',
