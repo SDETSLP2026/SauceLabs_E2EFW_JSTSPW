@@ -1,0 +1,11 @@
+{
+    "firstname": "Swapnil",
+    "lastname": "Padekar",
+    "totalprice": 2027,
+    "depositpaid": true,
+    "bookingdates": {
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-31"
+    },
+    "additionalneeds": "Breakfast"
+}
